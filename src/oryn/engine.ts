@@ -3,6 +3,10 @@ import { Engine } from "@babylonjs/core/Engines/engine";
 import { WebGPUEngine } from "@babylonjs/core/Engines/webgpuEngine";
 import { Logger } from "@babylonjs/core/Misc/logger";
 import { splitSharedUniforms } from "./webgpu-shaders";
+import glslangJs from "@babylonjs/core/assets/glslang/glslang.js?url";
+import glslangWasm from "@babylonjs/core/assets/glslang/glslang.wasm?url";
+import twgslJs from "@babylonjs/core/assets/twgsl/twgsl.js?url";
+import twgslWasm from "@babylonjs/core/assets/twgsl/twgsl.wasm?url";
 
 export type Renderer = "webgpu" | "webgl2";
 
@@ -41,7 +45,11 @@ async function startWebGPU(canvas: HTMLCanvasElement): Promise<WebGPUEngine | nu
   const levels = Logger.LogLevels;
   Logger.LogLevels = Logger.MessageLogLevel | Logger.WarningLogLevel;
   try {
-    await withinLimit(engine.initAsync());
+    // Keep compiler downloads inside this build's Vite base, including immutable releases.
+    await withinLimit(engine.initAsync(
+      { jsPath: glslangJs, wasmPath: glslangWasm },
+      { jsPath: twgslJs, wasmPath: twgslWasm },
+    ));
     return engine;
   } catch (error) {
     engine.dispose();

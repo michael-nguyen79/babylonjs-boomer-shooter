@@ -1,4 +1,7 @@
 node_modules/
 dist/
+.platform/
+.release/
+test-results/
 .DS_Store
 .env*
