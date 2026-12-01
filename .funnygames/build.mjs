@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { cp, mkdir, readdir, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { releaseContext } from "./build-lib.mjs";
@@ -17,6 +17,8 @@ function run(args) {
 run(["ci"]);
 run(["run", "typecheck"]);
 run(["run", "build", "--", "--base", context.basePath]);
+// Vite copies public/ verbatim, including this source-only directory marker.
+await rm(path.join(root, "dist/assets/.gitkeep"), { force: true });
 
 const notices = path.join(root, "dist/licenses");
 await mkdir(notices, { recursive: true });
