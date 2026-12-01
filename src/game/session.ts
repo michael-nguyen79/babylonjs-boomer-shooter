@@ -276,6 +276,10 @@ export class Session implements Game {
     ctx.metric("foes", run.foes.length);
     ctx.metric("time", Math.round(run.time));
     ctx.metric("secrets", run.live.found.size);
+    ctx.metric("player", {
+      x: run.player.pos[0], y: run.player.pos[1], z: run.player.pos[2],
+      weapon: run.player.arsenal.current, heat: run.player.arsenal.heatShown,
+    });
   }
 }
 
